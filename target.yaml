@@ -1,0 +1,8 @@
+apiVersion: deploy.cloud.google.com/v1
+kind: Target
+metadata:
+  name: dev
+description: Cloud Run Dev Target
+gke: {}
+run:
+  location: projects/horizontal-leaf-470209-f0/locations/us-central1
