@@ -1,11 +1,26 @@
 steps:
+  # Step 1: Build Docker image
   - name: 'gcr.io/cloud-builders/docker'
-    args: [
-      'build', '-t', 'us-central1-docker.pkg.dev/$PROJECT_ID/python-docker-repo/python-app:$COMMIT_SHA', '.'
-    ]
+    args:
+      [
+        'build',
+        '-t',
+        'us-central1-docker.pkg.dev/$PROJECT_ID/python-docker-repo/python-app:$COMMIT_SHA',
+        '.'
+      ]
+
+  # Step 2: Push Docker image to Artifact Registry
   - name: 'gcr.io/cloud-builders/docker'
-    args: [
-      'push', 'us-central1-docker.pkg.dev/$PROJECT_ID/python-docker-repo/python-app:$COMMIT_SHA'
-    ]
+    args:
+      [
+        'push',
+        'us-central1-docker.pkg.dev/$PROJECT_ID/python-docker-repo/python-app:$COMMIT_SHA'
+      ]
+
+# Tell Cloud Build which images were produced
 images:
   - 'us-central1-docker.pkg.dev/$PROJECT_ID/python-docker-repo/python-app:$COMMIT_SHA'
+
+# Fix for service account error → explicitly configure logging
+options:
+  logging: CLOUD_LOGGING_ONLY
